@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+    <title>تسجيل الدخول</title>
+      <script type="module">
+          import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+              import { 
+                    getAuth, 
+                          createUserWithEmailAndPassword, 
+                                signInWithEmailAndPassword, 
+                                      sendPasswordResetEmail,
+                                            onAuthStateChanged,
+                                                  signOut
+                                                      } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+                                                          // 🔹 إعداد Firebase
+                                                              const firebaseConfig = {
+                                                                    apiKey: "ضع-المفتاح-بتاعك-هنا",
+                                                                          authDomain: "ضع-الدومين-بتاعك.firebaseapp.com",
+                                                                                projectId: "ضع-الـproject-id",
+                                                                                      storageBucket: "ضع-storage-bucket",
+                                                                                            messagingSenderId: "ضع-messagingSenderId",
+                                                                                                  appId: "ضع-appId"
+                                                                                                      };
+                                                                                                          const app = initializeApp(firebaseConfig);
+                                                                                                              const auth = getAuth(app);
+
+                                                                                                                  // ✅ تسجيل الدخول
+                                                                                                                      window.login = async function() {
+                                                                                                                            const email = document.getElementById("email").value;
+                                                                                                                                  const password = document.getElementById("password").value;
+
+                                                                                                                                        try {
+                                                                                                                                                await signInWithEmailAndPassword(auth, email, password);
+                                                                                                                                                        localStorage.setItem("localLock", "off"); // أول دخول
+                                                                                                                                                                window.location.href = "index.html";
+                                                                                                                                                                      } catch (error) {
+                                                                                                                                                                              alert("خطأ: " + error.message);
+                                                                                                                                                                                    }
+                                                                                                                                                                                        }
+
+                                                                                                                                                                                            // ✅ إنشاء حساب جديد
+                                                                                                                                                                                                window.signup = async function() {
+                                                                                                                                                                                                      const email = document.getElementById("email").value;
+                                                                                                                                                                                                            const password = document.getElementById("password").value;
+
+                                                                                                                                                                                                                  try {
+                                                                                                                                                                                                                          await createUserWithEmailAndPassword(auth, email, password);
+                                                                                                                                                                                                                                  alert("تم إنشاء الحساب بنجاح");
+                                                                                                                                                                                                                                        } catch (error) {
+                                                                                                                                                                                                                                                alert("خطأ: " + error.message);
+                                                                                                                                                                                                                                                      }
+                                                                                                                                                                                                                                                          }
+
+                                                                                                                                                                                                                                                              // ✅ نسيت كلمة السر
+                                                                                                                                                                                                                                                                  window.resetPassword = async function() {
+                                                                                                                                                                                                                                                                        const email = document.getElementById("email").value;
+                                                                                                                                                                                                                                                                              try {
+                                                                                                                                                                                                                                                                                      await sendPasswordResetEmail(auth, email);
+                                                                                                                                                                                                                                                                                              alert("تم إرسال رابط إعادة تعيين كلمة المرور على بريدك الإلكتروني");
+                                                                                                                                                                                                                                                                                                    } catch (error) {
+                                                                                                                                                                                                                                                                                                            alert("خطأ: " + error.message);
+                                                                                                                                                                                                                                                                                                                  }
+                                                                                                                                                                                                                                                                                                                      }
+
+                                                                                                                                                                                                                                                                                                                          // ✅ لو المستخدم مسجل قبل كده
+                                                                                                                                                                                                                                                                                                                              onAuthStateChanged(auth, (user) => {
+                                                                                                                                                                                                                                                                                                                                    if (user) {
+                                                                                                                                                                                                                                                                                                                                            window.location.href = "index.html";
+                                                                                                                                                                                                                                                                                                                                                  }
+                                                                                                                                                                                                                                                                                                                                                      });
+                                                                                                                                                                                                                                                                                                                                                        </script>
+                                                                                                                                                                                                                                                                                                                                                        </head>
+                                                                                                                                                                                                                                                                                                                                                        <body>
+                                                                                                                                                                                                                                                                                                                                                          <h2>تسجيل الدخول</h2>
+                                                                                                                                                                                                                                                                                                                                                            <input type="email" id="email" placeholder="البريد الإلكتروني"><br><br>
+                                                                                                                                                                                                                                                                                                                                                              <input type="password" id="password" placeholder="كلمة المرور"><br><br>
+
+                                                                                                                                                                                                                                                                                                                                                                <button onclick="login()">دخول</button>
+                                                                                                                                                                                                                                                                                                                                                                  <button onclick="signup()">إنشاء حساب</button>
+                                                                                                                                                                                                                                                                                                                                                                    <button onclick="resetPassword()">نسيت كلمة السر</button>
+                                                                                                                                                                                                                                                                                                                                                                    </body>
+                                                                                                                                                                                                                                                                                                                                                                    </html>

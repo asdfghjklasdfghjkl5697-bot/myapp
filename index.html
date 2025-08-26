@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+    <title>الرئيسية</title>
+      <style>
+          body { font-family: Arial, sans-serif; direction: rtl; text-align: center; }
+              .header { background: yellow; padding: 10px; margin-bottom: 15px; }
+                  .name { color: blue; animation: move 10s linear infinite; }
+                      @keyframes move { from {transform: translateX(100%);} to {transform: translateX(-100%);} }
+                          .client { border: 1px solid #ccc; margin: 5px; padding: 10px; border-radius: 8px; cursor: pointer; }
+                              .bottom-left { position: fixed; bottom: 20px; left: 20px; }
+                                </style>
+                                  <script type="module">
+                                      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+                                          import { getAuth, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+                                              const firebaseConfig = {
+                                                    apiKey: "ضع-المفتاح-بتاعك-هنا",
+                                                          authDomain: "ضع-الدومين-بتاعك.firebaseapp.com",
+                                                                projectId: "ضع-الـproject-id",
+                                                                      storageBucket: "ضع-storage-bucket",
+                                                                            messagingSenderId: "ضع-messagingSenderId",
+                                                                                  appId: "ضع-appId"
+                                                                                      };
+                                                                                          const app = initializeApp(firebaseConfig);
+                                                                                              const auth = getAuth(app);
+
+                                                                                                  // ✅ لو مش مسجل دخول يرجعه
+                                                                                                      onAuthStateChanged(auth, (user) => {
+                                                                                                            if (!user) window.location.href = "login.html";
+                                                                                                                });
+
+                                                                                                                    // ✅ قفل محلي زي الباسورد
+                                                                                                                        window.onload = function() {
+                                                                                                                              if (localStorage.getItem("localLock") === "on") {
+                                                                                                                                      let pass = prompt("ادخل كلمة السر المحلية:");
+                                                                                                                                              if (pass !== localStorage.getItem("localPass")) {
+                                                                                                                                                        alert("كلمة السر غير صحيحة!");
+                                                                                                                                                                  window.location.href = "login.html";
+                                                                                                                                                                          }
+                                                                                                                                                                                }
+                                                                                                                                                                                    }
+
+                                                                                                                                                                                        // ✅ إضافة كلمة سر محلية
+                                                                                                                                                                                            window.setLocalPass = function() {
+                                                                                                                                                                                                  let pass = prompt("ضع كلمة السر المحلية الجديدة:");
+                                                                                                                                                                                                        if (pass) {
+                                                                                                                                                                                                                localStorage.setItem("localPass", pass);
+                                                                                                                                                                                                                        localStorage.setItem("localLock", "on");
+                                                                                                                                                                                                                                alert("تم حفظ كلمة السر المحلية");
+                                                                                                                                                                                                                                      }
+                                                                                                                                                                                                                                          }
+
+                                                                                                                                                                                                                                              // ✅ تسجيل الخروج
+                                                                                                                                                                                                                                                  window.logout = async function() {
+                                                                                                                                                                                                                                                        await signOut(auth);
+                                                                                                                                                                                                                                                              localStorage.clear();
+                                                                                                                                                                                                                                                                    window.location.href = "login.html";
+                                                                                                                                                                                                                                                                        }
+                                                                                                                                                                                                                                                                          </script>
+                                                                                                                                                                                                                                                                          </head>
+                                                                                                                                                                                                                                                                          <body>
+                                                                                                                                                                                                                                                                            <div class="header">
+                                                                                                                                                                                                                                                                                <h2>( صل على النبي ﷺ )</h2>
+                                                                                                                                                                                                                                                                                    <div class="name">مصطفى احمد مرتضى</div>
+                                                                                                                                                                                                                                                                                      </div>
+
+                                                                                                                                                                                                                                                                                        <h3>مرحبا بك في تطبيق المعاملات</h3>
+
+                                                                                                                                                                                                                                                                                          <button onclick="setLocalPass()">ضبط كلمة سر محلية</button>
+                                                                                                                                                                                                                                                                                            <button onclick="logout()">تسجيل الخروج</button>
+
+                                                                                                                                                                                                                                                                                              <div class="bottom-left">
+                                                                                                                                                                                                                                                                                                  <button onclick="alert('هنا يفتح نموذج إضافة عميل جديد')">➕ إضافة عميل جديد</button>
+                                                                                                                                                                                                                                                                                                    </div>
+                                                                                                                                                                                                                                                                                                    </body>
+                                                                                                                                                                                                                                                                                                    </html>
